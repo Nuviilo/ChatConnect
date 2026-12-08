@@ -1,0 +1,8 @@
+{
+  "appName": "ChatConnect",
+  "appId": "com.chatconnect.app",
+  "productName": "ChatConnect",
+  "version": "1.0.0",
+  "description": "Secure cross-platform real-time messaging, voice notes, and WebRTC voice & video calling for Windows PC and Android.",
+  "defaultBackendUrl": ""
+}

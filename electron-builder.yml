@@ -1,0 +1,24 @@
+appId: com.chatconnect.app
+productName: ChatConnect
+directories:
+  output: release/windows
+files:
+  - dist/**/*
+  - electron/**/*
+  - app.config.json
+  - src/assets/images/**/*
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "${productName}-Setup-${version}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "${productName}"
