@@ -185,7 +185,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ onClose }) => {
                   Extract the downloaded <code className="font-mono-tabular">.zip</code> folder.
                 </li>
                 <li>
-                  Copy <code className="font-mono-tabular">android\keystore.properties.example</code> to{' '}
+                  Copy <code className="font-mono-tabular">scripts\keystore.properties.example</code> to{' '}
                   <code className="font-mono-tabular">android\keystore.properties</code> with your signing key.
                 </li>
                 <li>

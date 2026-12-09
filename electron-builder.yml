@@ -2,6 +2,7 @@ appId: com.chatconnect.app
 productName: ChatConnect
 directories:
   output: release/windows
+npmRebuild: false
 files:
   - dist/**/*
   - electron/**/*
@@ -11,6 +12,7 @@ files:
   - "!node_modules/**/*"
 asar: true
 win:
+  signAndEditExecutable: false
   target:
     - target: nsis
       arch:

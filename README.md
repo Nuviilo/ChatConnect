@@ -87,7 +87,7 @@ To generate a signed release APK ready for distribution:
    ```bat
    keytool -genkey -v -keystore android\chatconnect-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias chatconnect
    ```
-2. Copy `android\keystore.properties.example` to `android\keystore.properties`:
+2. Copy `scripts\keystore.properties.example` to `android\keystore.properties`:
    ```properties
    storeFile=chatconnect-release.jks
    storePassword=YOUR_STORE_PASSWORD

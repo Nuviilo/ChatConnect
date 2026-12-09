@@ -70,6 +70,7 @@ jobs:
       - name: Sync Capacitor Android project
         run: |
           if [ ! -f android/app/build.gradle ]; then
+            rm -rf android
             npx cap add android
           fi
           npx cap sync android
@@ -84,12 +85,7 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > android/chatconnect-release.jks
-            cat > android/keystore.properties <<EOF
-          storeFile=chatconnect-release.jks
-          storePassword=${STORE_PASS}
-          keyAlias=${KEY_ALIAS}
-          keyPassword=${KEY_PASS}
-          EOF
+            printf "storeFile=chatconnect-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n" "$STORE_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/keystore.properties
           else
             keytool -genkey -v \
               -keystore android/chatconnect-release.jks \
@@ -97,12 +93,7 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass chatconnect_release -keypass chatconnect_release \
               -dname "CN=ChatConnect, OU=Mobile, O=ChatConnect, L=Cloud, S=Cloud, C=US"
-            cat > android/keystore.properties <<EOF
-          storeFile=chatconnect-release.jks
-          storePassword=chatconnect_release
-          keyAlias=chatconnect
-          keyPassword=chatconnect_release
-          EOF
+            printf "storeFile=chatconnect-release.jks\nstorePassword=chatconnect_release\nkeyAlias=chatconnect\nkeyPassword=chatconnect_release\n" > android/keystore.properties
           fi
 
       - name: Build Signed Release APK

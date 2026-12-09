@@ -84,6 +84,7 @@ REM 7. Initialize Android platform if missing, then sync
 echo.
 echo [4/6] Preparing Capacitor Android project...
 if not exist "android\app\build.gradle" (
+    if exist "android" rmdir /s /q "android"
     call npx cap add android
     if errorlevel 1 (
         echo [ERROR] Failed to initialize Android platform with Capacitor.
