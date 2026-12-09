@@ -2,6 +2,8 @@
   "name": "chatconnect",
   "private": true,
   "version": "1.0.0",
+  "description": "Secure cross-platform real-time messaging for Windows PC and Android.",
+  "author": "ChatConnect",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {

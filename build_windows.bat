@@ -28,7 +28,7 @@ echo [OK] Detected Node.js %NODE_VER%
 REM 3. Install project dependencies
 echo.
 echo [1/4] Installing project dependencies...
-call npm install
+call npm install --legacy-peer-deps
 if errorlevel 1 (
     echo [ERROR] npm install failed. Check your network connection and package.json.
     exit /b 1
@@ -38,7 +38,7 @@ REM 4. Ensure Electron and electron-builder are available
 node -e "require.resolve('electron')" >nul 2>nul
 if errorlevel 1 (
     echo [2/4] Installing Electron and electron-builder...
-    call npm install --no-save electron electron-builder
+    call npm install --no-save --legacy-peer-deps electron electron-builder
     if errorlevel 1 (
         echo [ERROR] Failed to install Electron and electron-builder.
         exit /b 1
@@ -47,7 +47,7 @@ if errorlevel 1 (
     node -e "require.resolve('electron-builder')" >nul 2>nul
     if errorlevel 1 (
         echo [2/4] Installing electron-builder...
-        call npm install --no-save electron-builder
+        call npm install --no-save --legacy-peer-deps electron-builder
         if errorlevel 1 (
             echo [ERROR] Failed to install electron-builder.
             exit /b 1

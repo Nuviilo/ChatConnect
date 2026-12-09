@@ -61,12 +61,13 @@ if (keystorePropertiesFile.exists()) {
 `;
     gradle = signingBlock + gradle;
 
-    gradle = gradle.replace(
-      /buildTypes\s*\{/,
-      `signingConfigs {
+    if (!gradle.includes('signingConfigs')) {
+      gradle = gradle.replace(
+        /buildTypes\s*\{/,
+        `signingConfigs {
         release {
             if (keystorePropertiesFile.exists()) {
-                storeFile file(keystoreProperties['storeFile'])
+                storeFile rootProject.file(keystoreProperties['storeFile'])
                 storePassword keystoreProperties['storePassword']
                 keyAlias keystoreProperties['keyAlias']
                 keyPassword keystoreProperties['keyPassword']
@@ -74,11 +75,12 @@ if (keystorePropertiesFile.exists()) {
         }
     }
     buildTypes {`
-    );
+      );
+    }
 
     gradle = gradle.replace(
-      /release\s*\{/,
-      `release {
+      /(buildTypes\s*\{[\s\S]*?release\s*\{)/,
+      `$1
             if (keystorePropertiesFile.exists()) {
                 signingConfig signingConfigs.release
             }`

@@ -8,6 +8,7 @@ files:
   - app.config.json
   - src/assets/images/**/*
   - package.json
+  - "!node_modules/**/*"
 asar: true
 win:
   target:

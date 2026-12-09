@@ -52,7 +52,7 @@ echo [OK] Android SDK detected at %ANDROID_HOME%
 REM 4. Install npm dependencies
 echo.
 echo [1/6] Installing Node dependencies...
-call npm install
+call npm install --legacy-peer-deps
 if errorlevel 1 (
     echo [ERROR] npm install failed.
     exit /b 1
@@ -62,7 +62,7 @@ REM 5. Ensure Capacitor packages are available
 node -e "require.resolve('@capacitor/core')" >nul 2>nul
 if errorlevel 1 (
     echo [2/6] Installing @capacitor/core, @capacitor/cli, and @capacitor/android...
-    call npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+    call npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
     if errorlevel 1 (
         echo [ERROR] Failed to install Capacitor packages.
         exit /b 1
